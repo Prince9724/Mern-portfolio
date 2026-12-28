@@ -33,6 +33,26 @@ const adminSchema = new mongoose.Schema({
   },
   lastLogin: {
     type: Date
+  },
+  resetPasswordOtp: {
+    type: String,
+    default: null
+  },
+  resetPasswordOtpExpires: {
+    type: Date,
+    default: null
+  },
+  resetPasswordOtpAttempts: {
+    type: Number,
+    default: 0
+  },
+  resetPasswordVerifiedToken: {
+    type: String,
+    default: null
+  },
+  resetPasswordVerifiedExpires: {
+    type: Date,
+    default: null
   }
 }, {
   timestamps: true

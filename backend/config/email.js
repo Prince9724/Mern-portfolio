@@ -154,9 +154,57 @@ const sendAutoReply = async (userEmail, userName) => {
 };
 
 
+// Send Password Reset OTP to Admin
+const sendPasswordResetOtp = async (adminEmail, adminName, otp) => {
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>
+        body { font-family: Arial, sans-serif; background: #0f172a; padding: 20px; color: #e2e8f0; }
+        .container { max-width: 560px; margin: 0 auto; background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
+        .header { background: linear-gradient(135deg, #10b981, #14b8a6); padding: 20px; border-radius: 10px 10px 0 0; color: #ffffff; text-align: center; }
+        .content { padding: 24px 16px; color: #cbd5e1; line-height: 1.6; }
+        .otp-box { margin: 24px 0; padding: 18px; background: #0f172a; border: 1px dashed #10b981; border-radius: 10px; text-align: center; }
+        .otp-code { font-family: 'Courier New', monospace; font-size: 34px; font-weight: bold; letter-spacing: 8px; color: #34d399; }
+        .warning { font-size: 13px; color: #94a3b8; margin-top: 16px; }
+        .footer { text-align: center; padding-top: 18px; border-top: 1px solid #334155; color: #64748b; font-size: 12px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h2 style="margin: 0;">🔐 Admin Password Reset OTP</h2>
+        </div>
+        <div class="content">
+          <p>Hi <strong>${adminName || 'Admin'}</strong>,</p>
+          <p>We received a request to reset the password for your Portfolio Admin account. Use the OTP below to verify your identity:</p>
+          <div class="otp-box">
+            <div class="otp-code">${otp}</div>
+          </div>
+          <p>This OTP is valid for <strong>10 minutes</strong>. Do not share this code with anyone.</p>
+          <p class="warning">If you did not request a password reset, you can safely ignore this email — your password will remain unchanged.</p>
+        </div>
+        <div class="footer">
+          <p>Prince Gond Portfolio — Automated Security Email</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  return await sendEmail(
+    adminEmail,
+    '🔐 Password Reset OTP - Portfolio Admin',
+    html
+  );
+};
+
+
 module.exports = { 
   sendEmail, 
   sendContactNotification, 
   sendAutoReply,
+  sendPasswordResetOtp,
   verifyTransporter 
 };

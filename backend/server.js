@@ -1,5 +1,7 @@
-const express = require('express');
 const dotenv = require('dotenv');
+dotenv.config();
+
+const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
@@ -8,7 +10,6 @@ const connectDB = require('./config/db');
 const errorMiddleware = require('./middleware/errorMiddleware');
 
 const { verifyTransporter } = require('./config/email');
-dotenv.config();
 
 // Connect to MongoDB
 connectDB();
